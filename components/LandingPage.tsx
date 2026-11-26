@@ -69,7 +69,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <ArrowRight className="w-4 h-4 ml-1" />
               </button>
 
-              {!isOssMode && (
+              {isOssMode ? (
+                <a
+                  href="https://srsgenie.agapeinfosys.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--ghost"
+                >
+                  Managed Cloud / Pro
+                </a>
+              ) : (
                 <a
                   href="#pricing"
                   className="btn btn--ghost"
@@ -473,8 +482,31 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="flex items-center gap-6 font-display uppercase tracking-[0.14em] text-[11px]">
           <a href="#specs-architecture" className="hover:text-white transition-colors">Architecture</a>
           <a href="#mcp" className="hover:text-white transition-colors">MCP Protocol</a>
-          {!isOssMode && <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>}
-          {!isOssMode && <button onClick={onSignIn} className="hover:text-accent transition-colors">Sign In</button>}
+          {isOssMode ? (
+            <>
+              <a
+                href="https://github.com/GinHouPh/srs_genie_oss"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://srsgenie.agapeinfosys.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:text-white transition-colors"
+              >
+                Cloud Version
+              </a>
+            </>
+          ) : (
+            <>
+              <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
+              <button onClick={onSignIn} className="hover:text-accent transition-colors">Sign In</button>
+            </>
+          )}
         </div>
       </footer>
     </div>

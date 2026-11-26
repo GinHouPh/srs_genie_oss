@@ -2,6 +2,8 @@
 
 Generate **IEEE-830 Software Requirements Specifications (SRS)**, **9 Strategic Planning Documents**, and a **33-file Multi-Agent `.specs/` Hierarchy + `AGENTS.md`** — completely free, local-first, and Bring-Your-Own-Key (BYOK).
 
+> **Managed Cloud Edition:** Looking for hosted workspaces, team collaboration, and zero-setup AI synthesis? Visit **[srsgenie.agapeinfosys.com](https://srsgenie.agapeinfosys.com)**.
+
 ## Features
 
 - **15-Section Interactive Intake Wizard** for capturing product scope, architecture archetypes, security, and non-functional requirements.

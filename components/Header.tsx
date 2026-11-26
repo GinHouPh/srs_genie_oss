@@ -101,6 +101,17 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             )}
 
+            {isOssMode && (
+              <a
+                href="https://srsgenie.agapeinfosys.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3 py-1.5 font-display text-xs tracking-[0.16em] uppercase transition-all border-l border-line text-accent hover:text-white hover:bg-box"
+              >
+                Cloud Pro
+              </a>
+            )}
+
             {/* ONLY Business Owner / Staff see Admin Console */}
             {isBusinessOwnerOrStaff && (
               <button
