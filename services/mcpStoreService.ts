@@ -10,6 +10,7 @@ export interface McpStoreAdapter {
     tenantId?: string
   ): McpApiKey;
   deleteMcpKeysForProject(projectId: string, projectName?: string): number;
+  getSessionLogs(): McpSessionLog[];
   addSessionLog(log: Omit<McpSessionLog, 'id' | 'timestamp'>): void;
 }
 
@@ -101,6 +102,10 @@ class LocalMcpStore implements McpStoreAdapter {
     return initial - this.keys.length;
   }
 
+  getSessionLogs(): McpSessionLog[] {
+    return [...this.logs];
+  }
+
   addSessionLog(log: Omit<McpSessionLog, 'id' | 'timestamp'>): void {
     const newLog: McpSessionLog = {
       ...log,
@@ -126,5 +131,6 @@ export const mcpStoreService: McpStoreAdapter = {
     activeMcpAdapter.createMcpKey(name, projectId, projectName, agentType, tenantId),
   deleteMcpKeysForProject: (projectId, projectName) =>
     activeMcpAdapter.deleteMcpKeysForProject(projectId, projectName),
+  getSessionLogs: () => activeMcpAdapter.getSessionLogs(),
   addSessionLog: (log) => activeMcpAdapter.addSessionLog(log)
 };

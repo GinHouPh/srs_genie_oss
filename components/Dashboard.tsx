@@ -19,6 +19,7 @@ import {
 import { AppState, ProjectInput, ProjectSession, User } from '../types';
 import { projectStore, SavedProjectRecord } from '../services/projectStore';
 import { sessionStore } from '../services/sessionStore';
+import { mcpStoreService } from '../services/mcpStoreService';
 
 interface DashboardProps {
   onNewProject: () => void;
@@ -235,8 +236,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
               Standard Model Context Protocol gateway enabling AI tools to pull project context without copy-pasting.
             </p>
           </div>
-          <div className="mt-4 pt-4 border-t border-line flex items-center text-xs font-display uppercase tracking-[0.16em] text-accent">
-            Configure Live Keys <ArrowRight className="w-3.5 h-3.5 ml-1" />
+          <div className="mt-4 pt-4 border-t border-line flex items-center justify-between text-xs font-display uppercase tracking-[0.16em] text-accent">
+            <span className="flex items-center">Configure Live Keys <ArrowRight className="w-3.5 h-3.5 ml-1" /></span>
+            <span className="font-mono text-[10px] text-muted normal-case">
+              {mcpStoreService.getSessionLogs()[0] ? `Synced ${mcpStoreService.getSessionLogs()[0].timestamp}` : 'Idle'}
+            </span>
           </div>
         </div>
 
