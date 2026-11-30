@@ -1,17 +1,46 @@
-# SRS Genie (Open Source Edition)
+<div align="center">
 
-Generate **IEEE-830 Software Requirements Specifications (SRS)**, **9 Strategic Planning Documents**, and a **33-file Multi-Agent `.specs/` Hierarchy + `AGENTS.md`** — completely free, local-first, and Bring-Your-Own-Key (BYOK).
+<img src="public/assets/features/core-platform-landscape.jpg" alt="SRS Genie Open Source Edition" width="100%" />
 
-> **Managed Cloud Edition:** Looking for hosted workspaces, team collaboration, and zero-setup AI synthesis? Visit **[srsgenie.agapeinfosys.com](https://srsgenie.agapeinfosys.com)**.
+# SRS Genie™ — Open Source Edition
 
-## Features
+**Generate IEEE 830–compliant Software Requirement Specifications (SRS), 9 Strategic Planning Documents, and a 33-file Multi-Agent `.specs/` Hierarchy + `AGENTS.md` — 100% free, local-first, and Bring-Your-Own-Key (BYOK).**
 
-- **15-Section Interactive Intake Wizard** for capturing product scope, architecture archetypes, security, and non-functional requirements.
-- **9 Strategic Planning Documents**: Project Plan, PRD, UI/UX Designs, System Architecture, Tech Spec, Roadmap, Risk Register, QA Plan, and Deployment Guide.
-- **33-File `.specs/` Multi-Agent Suite**: Ready for Cursor, Windsurf, Claude Code, and Antigravity with `AGENTS.md`, dependency DAGs, and coordination manifests.
-- **BYOK AI Provider Support**: Configure Google Gemini, OpenAI, Anthropic Claude, DeepSeek, Groq, Ollama (local), or any OpenAI-compatible endpoint directly in the **AI Settings** modal (stored locally in your browser) or via `.env.local`. Works offline with deterministic templates too.
-- **MCP Gateway Hub**: Generate MCP credentials and test `.specs` tool calls directly in the browser.
-- **Zero Lock-In**: Export the entire specification suite as a clean `.zip` archive.
+[![License: MIT](https://img.shields.io/badge/License-MIT-d90429?style=for-the-badge)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![MCP Ready](https://img.shields.io/badge/MCP_Protocol-SSE_%7C_npx_%7C_stdio-2c2c2c?style=for-the-badge)](https://modelcontextprotocol.io/)
+
+> **Managed Cloud / Enterprise SaaS Edition:** Looking for hosted multi-tenant workspaces, team RBAC, Cashfree billing, and the 13-view Admin Console? Visit **[srsgenie.agapeinfosys.com](https://srsgenie.agapeinfosys.com)**.
+
+</div>
+
+---
+
+## Core Features
+
+| Feature | Description | Preview |
+| :--- | :--- | :---: |
+| **15-Section Interactive Intake Wizard** | Capture product overview, architecture portals, user roles, UI/UX, tech stack, security, scalability, QA, and risks with Markdown preview, attachments, and auto-saved drafts. | <img src="public/assets/features/01-intake-wizard-landscape.jpg" width="260" alt="15-Section Intake Wizard" /> |
+| **Consolidated IEEE 830 Formal SRS** | Compiles your generated architecture, requirements, and constraints into a formal, print/PDF-ready IEEE 830 Software Requirement Specification. | <img src="public/assets/features/02-ieee830-srs-landscape.jpg" width="260" alt="IEEE 830 Formal SRS" /> |
+| **9 Strategic Planning Documents** | Generates `project_plan.md`, `PRD.md`, `designs.md`, `architecture.md`, `tech_spec.md`, `roadmap.md`, `risk.md`, `qa.md`, and `deployment.md`. | <img src="public/assets/features/03-strategic-plans-landscape.jpg" width="260" alt="9 Strategic Planning Documents" /> |
+| **Vibe Task Decomposition** | Breaks specs into actionable AI coding tasks with prompt chains, complexity tags (`XS`–`XL`), scope boundaries, and status/type filters. | <img src="public/assets/features/04-vibe-tasks-landscape.jpg" width="260" alt="Vibe Task Decomposition" /> |
+| **IDE Rules & Manifest Generator** | One-click export of tailored rules for **Cursor** (`.cursorrules`), **Claude Code** (`CLAUDE.md`), **Windsurf** (`.windsurfrules`), **Antigravity**, and `AGENTS.md`. | <img src="public/assets/features/05-ide-rules-landscape.jpg" width="260" alt="IDE Rules Generator" /> |
+| **BYOK Multi-AI & ZIP Export** | Configure Google Gemini, OpenAI, Anthropic, DeepSeek, Groq, Ollama (local), or any OpenAI-compatible endpoint in **AI Settings** (stored locally), or run offline with deterministic templates. Export the full `.specs/` suite as a `.zip`. | <img src="public/assets/features/06-multi-ai-zip-landscape.jpg" width="260" alt="BYOK Multi-AI & ZIP Export" /> |
+
+---
+
+## Multi-Agent `.specs/` Hierarchy & MCP Gateway
+
+<div align="center">
+  <img src="public/assets/features/07-specs-hierarchy-landscape.jpg" alt="6-Tier .specs Specification Hierarchy" width="49%" />
+  <img src="public/assets/features/mcp-gateway-landscape.jpg" alt="Model Context Protocol Gateway" width="49%" />
+</div>
+
+- **33-File `.specs/` Multi-Agent Suite:** Ready for Cursor, Windsurf, Claude Code, and Antigravity with `AGENTS.md`, `_index.md`, dependency DAGs, and coordination manifests.
+- **MCP Gateway Hub:** Generate MCP credentials and test `.specs` tool calls (`get_spec_index`, `get_spec_file`, `get_strategic_plan`, `append_decision_log`) directly in the browser.
+
+---
 
 ## Quick Start
 
