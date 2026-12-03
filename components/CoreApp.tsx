@@ -450,7 +450,7 @@ export const CoreApp: React.FC<CoreAppProps> = ({
         { id: 'intake', name: 'Form Intake & Requirements Consolidation', description: 'Consolidate 15-section questionnaire', status: 'completed' },
         { id: 'strategic_planning', name: '9 Staging Plans Synthesis', description: 'Agent drafts Parent Project Plan, PRD, designs, architecture, tech specs, roadmap, risk, QA, deploy', status: 'in_progress' },
         { id: 'reading_specs', name: 'Reading .specs Architecture & Rules', description: 'Agent inspects multi-agent hierarchy, AGENTS.md & cascade rules', status: 'pending' },
-        { id: 'updating_specs', name: 'Compiling 33 .specs & Multi-Agent Suite', description: 'Agent derives dynamic tasks, coordination manifests & updates canonical specs', status: 'pending' },
+        { id: 'updating_specs', name: 'Compiling 61 .specs & Multi-Agent Suite', description: 'Agent derives dynamic tasks, coordination manifests & updates canonical specs', status: 'pending' },
         { id: 'finalizing', name: 'Verification & Package Finalization', description: 'Package .specs suite for download and MCP', status: 'pending' }
       ],
       currentPhaseId: 'strategic_planning',
@@ -576,7 +576,7 @@ export const CoreApp: React.FC<CoreAppProps> = ({
         generationCheckpoint: {
           currentPhaseId: 'finalizing',
           completedPhases: ['intake', 'strategic_planning', 'reading_specs', 'updating_specs', 'finalizing'],
-          filesGeneratedCount: Object.keys(packageResult.specsHierarchy || {}).length || 33,
+          filesGeneratedCount: Object.keys(packageResult.specsHierarchy || {}).length || 61,
           tasksExtractedCount: packageResult.implementationTasks.length,
           inputTokens: liveCheckpoint.inputTokens,
           outputTokens: liveCheckpoint.outputTokens,
@@ -593,7 +593,7 @@ export const CoreApp: React.FC<CoreAppProps> = ({
         isPaused: false,
         currentPhaseId: 'finalizing',
         strategicPlans: packageResult.strategicPlans || prev.strategicPlans,
-        filesGeneratedCount: Object.keys(packageResult.specsHierarchy || {}).length || 33,
+        filesGeneratedCount: Object.keys(packageResult.specsHierarchy || {}).length || 61,
         tasksExtractedCount: packageResult.implementationTasks.length,
         phases: prev.phases.map(p => ({ ...p, status: 'completed' as const }))
       }));

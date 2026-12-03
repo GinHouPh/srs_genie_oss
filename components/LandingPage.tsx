@@ -56,7 +56,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </h1>
 
             <p className="font-body text-base sm:text-lg text-muted max-w-2xl leading-relaxed mb-8">
-              Transform product requirements into a comprehensive 33-file <code className="text-white bg-box px-2 py-0.5 font-mono text-sm">.specs</code> suite + <code className="text-accent bg-box px-2 py-0.5 font-mono text-sm">AGENTS.md</code> manifest. 
+              Transform product requirements into a comprehensive 61-file <code className="text-white bg-box px-2 py-0.5 font-mono text-sm">.specs</code> suite + <code className="text-accent bg-box px-2 py-0.5 font-mono text-sm">AGENTS.md</code> manifest. 
               Eliminate hallucinations and empower autonomous AI agents like Cursor IDE, Windsurf, Claude Code, and Antigravity to collaborate concurrently with zero drift.
             </p>
 
