@@ -308,13 +308,27 @@ export const CoreApp: React.FC<CoreAppProps> = ({
       onOpenAuth?.('register', 'free');
       return;
     }
-    const fresh = sessionStore.createSession(user.id, {
-      appState: AppState.WIZARD,
-      tenantId: user.tenantId,
-      projectName: 'Untitled Project',
-      selectedModelId: activeModelId,
-      wizardStep: 0
-    });
+    const existingEmptyWizard = sessionStore
+      .getSessions(user.id)
+      .find(
+        s =>
+          s.appState === AppState.WIZARD &&
+          (!s.projectName || s.projectName === 'Untitled Project') &&
+          (!s.formData || Object.keys(s.formData).length === 0)
+      );
+    const fresh = existingEmptyWizard
+      ? (sessionStore.setActiveSessionId(user.id, existingEmptyWizard.sessionId),
+        sessionStore.updateSession(user.id, existingEmptyWizard.sessionId, {
+          selectedModelId: activeModelId,
+          wizardStep: 0
+        }) || existingEmptyWizard)
+      : sessionStore.createSession(user.id, {
+          appState: AppState.WIZARD,
+          tenantId: user.tenantId,
+          projectName: 'Untitled Project',
+          selectedModelId: activeModelId,
+          wizardStep: 0
+        });
     setActiveSession(fresh);
     setActiveProjectId(undefined);
     setActiveProjectName('Untitled Project');
@@ -586,6 +600,17 @@ export const CoreApp: React.FC<CoreAppProps> = ({
       });
       setActiveSession(completedSess);
       setInterruptedSession(null);
+
+      // Clean up any stale in-progress/generating sessions for this completed project
+      for (const s of sessionStore.getSessions(user.id)) {
+        if (
+          s.sessionId !== completedSess.sessionId &&
+          (s.appState === AppState.GENERATING || s.appState === AppState.WIZARD) &&
+          (s.projectId === savedProj.id || s.projectId === projectPayload.id)
+        ) {
+          sessionStore.deleteSession(user.id, s.sessionId);
+        }
+      }
 
       setGenerationProgress(prev => ({
         ...prev,

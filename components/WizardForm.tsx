@@ -358,11 +358,17 @@ export const WizardForm: React.FC<WizardFormProps> = ({
   );
 
   useEffect(() => {
-    if (!aiConfigService.subscribe) return;
-    return aiConfigService.subscribe(() => {
-      setAvailableModels(aiConfigService.getAvailableModels());
-    });
-  }, []);
+    const syncModels = () => {
+      const next = aiConfigService.getAvailableModels();
+      setAvailableModels(next);
+      if (next.length > 0 && !next.some(m => m.id === selectedModelId)) {
+        const nextDef = aiConfigService.getDefaultModel();
+        setSelectedModelId(next.some(m => m.id === nextDef) ? nextDef : next[0].id);
+      }
+    };
+    syncModels();
+    return aiConfigService.subscribe?.(syncModels);
+  }, [selectedModelId]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);

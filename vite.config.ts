@@ -3,10 +3,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
 function aiProxyPlugin() {
-  return {
-    name: 'vite-plugin-ai-proxy',
-    configureServer(server: any) {
-      server.middlewares.use(async (req: any, res: any, next: any) => {
+  const middleware = async (req: any, res: any, next: any) => {
         if (!req.url?.startsWith('/api/ai/proxy')) {
           return next();
         }
@@ -92,7 +89,14 @@ function aiProxyPlugin() {
           console.error('[AI Proxy Dev Server Error]', err);
           sendJson(502, { error: err?.message || 'Failed to proxy AI request' });
         }
-      });
+  };
+  return {
+    name: 'vite-plugin-ai-proxy',
+    configureServer(server: any) {
+      server.middlewares.use(middleware);
+    },
+    configurePreviewServer(server: any) {
+      server.middlewares.use(middleware);
     }
   };
 }
