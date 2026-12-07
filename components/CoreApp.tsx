@@ -19,7 +19,8 @@ import {
   ProjectSession,
   PreviewSessionState,
   SRSFormData,
-  GenerationCheckpoint
+  GenerationCheckpoint,
+  GateDecisionRecord
 } from '../types';
 import { generateComprehensiveSpecPackage, downloadSpecsZip } from '../services/specGeneratorService';
 import { SpecGenerationPausedError } from '../services/specAgent';
@@ -425,6 +426,7 @@ export const CoreApp: React.FC<CoreAppProps> = ({
           ...resumeCp,
           wasInterrupted: true,
           pauseReason: undefined,
+          pendingGate: undefined,
           errorMessage: undefined,
           lastUpdatedAt: new Date().toISOString()
         }
@@ -432,6 +434,7 @@ export const CoreApp: React.FC<CoreAppProps> = ({
           currentPhaseId: 'strategic_planning',
           completedPhases: ['intake'],
           completedStrategicPlans: {},
+          resolvedGates: {},
           filesGeneratedCount: 0,
           tasksExtractedCount: 0,
           inputTokens: 0,
@@ -489,6 +492,8 @@ export const CoreApp: React.FC<CoreAppProps> = ({
       isComplete: false,
       isPaused: false,
       pauseReason: undefined,
+      pendingGate: undefined,
+      resolvedGates: initialCheckpoint.resolvedGates || {},
       error: undefined
     });
 
@@ -627,6 +632,7 @@ export const CoreApp: React.FC<CoreAppProps> = ({
         liveCheckpoint = {
           ...liveCheckpoint,
           pauseReason: err.pauseReason,
+          pendingGate: err.pendingGate ?? liveCheckpoint.pendingGate,
           errorMessage: err.message,
           wasInterrupted: true,
           lastUpdatedAt: new Date().toISOString()
@@ -641,10 +647,12 @@ export const CoreApp: React.FC<CoreAppProps> = ({
           ...prev,
           isPaused: true,
           pauseReason: err.pauseReason,
+          pendingGate: err.pendingGate ?? liveCheckpoint.pendingGate,
+          resolvedGates: liveCheckpoint.resolvedGates,
           error: err.message,
           failedPlanFiles: liveCheckpoint.failedPlans,
           phases: prev.phases.map(p =>
-            p.id === prev.currentPhaseId && err.pauseReason !== 'user_paused'
+            p.id === prev.currentPhaseId && err.pauseReason !== 'user_paused' && err.pauseReason !== 'human_gate'
               ? { ...p, status: 'failed' as const }
               : p
           )
@@ -689,6 +697,47 @@ export const CoreApp: React.FC<CoreAppProps> = ({
     handleFormSubmit(inputToUse, overrideModelId || activeModelId, {
       resumeCheckpoint: cp,
       forceDeterministicRemaining: forceDeterministic,
+      targetSessionId: activeSession?.sessionId
+    });
+  };
+
+  const handleSubmitGateDecision = (decision: GateDecisionRecord) => {
+    if (!user) return;
+    const cp = activeSession?.generationCheckpoint || interruptedSession?.generationCheckpoint;
+    const inputToUse: ProjectInput | null =
+      activeGenerationInputRef.current ||
+      (activeSession?.formData
+        ? {
+            id: activeSession.projectId || activeProjectId || `proj_${Date.now()}`,
+            name: activeSession.projectName || activeProjectName || 'Untitled Project',
+            version: '1.0.0',
+            lastModified: new Date(),
+            status: 'draft',
+            formData: activeSession.formData,
+            tenantId: user.tenantId,
+            userId: user.id
+          }
+        : null);
+
+    if (!inputToUse || !cp) {
+      setError('Cannot resume from gate: checkpoint context was not found.');
+      setAppState(AppState.DASHBOARD);
+      return;
+    }
+
+    const updatedCheckpoint: GenerationCheckpoint = {
+      ...cp,
+      pendingGate: undefined,
+      pauseReason: undefined,
+      resolvedGates: {
+        ...(cp.resolvedGates || {}),
+        [decision.gateId]: decision
+      },
+      lastUpdatedAt: new Date().toISOString()
+    };
+
+    handleFormSubmit(inputToUse, activeModelId, {
+      resumeCheckpoint: updatedCheckpoint,
       targetSessionId: activeSession?.sessionId
     });
   };
@@ -917,6 +966,7 @@ export const CoreApp: React.FC<CoreAppProps> = ({
                   onOpenMcpHub={() => setAppState(AppState.MCP_HUB)}
                   onPause={handlePauseGeneration}
                   onResume={handleResumeGeneration}
+                  onSubmitGateDecision={handleSubmitGateDecision}
                   onCancel={handleBackToDash}
                 />
               </div>
