@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/assets/features/core-platform-landscape.jpg" alt="SRS Genie Open Source Edition" width="100%" />
+<img src="srs-genie-cover.jpg" alt="SRS Genie Open Source Edition" width="100%" />
 
 # SRS Genie™ — Open Source Edition
 
